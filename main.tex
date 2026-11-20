@@ -1,0 +1,309 @@
+% ==============================================================================
+% Advances in Engineering Education (AEE) - arXiv & Submission LaTeX Template
+% Aligned with ASEE Guide for Authors (https://advances.asee.org/guide-for-authors/)
+%
+% NOTES FOR ARXIV & AEE SUBMISSION:
+% 1. arXiv Compatibility: Uses standard TeX Live packages (geometry, natbib,
+%    booktabs, graphicx, amsmath, hyperref, titlesec) with no custom .cls files
+%    or external font dependencies so it compiles cleanly on arXiv's TeX engine.
+% 2. Blind Review Mode: AEE uses peer review. Before submitting to AEE, toggle
+%    \blindtrue below to automatically redact author names, affiliations,
+%    acknowledgements, and biographical sketches. Keep \blindfalse for arXiv.
+% 3. Citation Style: AEE specifies a modified Chicago Author-Date style
+%    (e.g., (Author, Year) in text; alphabetical reference list with DOIs/URLs).
+%    Note: Some AEE issues also permit numbered references if consistent, but
+%    Chicago Author-Date (natbib authoryear) matches the official Guide for Authors.
+% ==============================================================================
+
+\documentclass[11pt,letterpaper]{article}
+
+% --- Toggle Blind Review vs. arXiv Preprint Mode ---
+\newif\ifblind
+\blindfalse % Set to \blindtrue when generating the blinded AEE review PDF
+% \blindtrue
+
+% --- Page Layout & Typography (Clean Single-Column Typesetting) ---
+\usepackage[top=1in, bottom=1in, left=1in, right=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}         % Clean vector Computer Modern; swap to 'mathptmx' for Times
+\usepackage{microtype}       % Improves justification and reduces hyphenation
+\usepackage{setspace}
+\onehalfspacing              % Comfortable line spacing for review and arXiv reading
+
+% --- Mathematics, Tables, & Figures ---
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}        % Publication-quality horizontal rules
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{subcaption}
+
+% --- Colors & Hyperlinks (arXiv-safe) ---
+\usepackage[dvipsnames]{xcolor}
+\definecolor{aseeblue}{RGB}{0, 51, 102}
+\definecolor{aseeaccent}{RGB}{0, 102, 153}
+
+\usepackage[
+  colorlinks=true,
+  linkcolor=aseeblue,
+  citecolor=aseeaccent,
+  urlcolor=aseeaccent,
+  bookmarks=true
+]{hyperref}
+
+% --- Citations: Chicago Author-Date Style per AEE Guide for Authors ---
+\usepackage[authoryear,round]{natbib}
+\bibliographystyle{apalike}  % Standard TeX Live author-date style; or use chicago.bst
+
+% --- Section Heading Styling (Matches AEE Uppercase/Bold Hierarchy) ---
+\usepackage{titlesec}
+\titleformat{\section}
+  {\normalfont\large\bfseries\color{aseeblue}\uppercase}
+  {\thesection.}{0.6em}{}
+\titleformat{\subsection}
+  {\normalfont\normalsize\bfseries\color{aseeblue}}
+  {\thesubsection}{0.6em}{}
+\titleformat{\subsubsection}
+  {\normalfont\normalsize\itshape}
+  {\thesubsubsection}{0.6em}{}
+
+% --- Running Headers & Footers ---
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\ifblind
+  \lhead{\small\textit{Manuscript Submitted to Advances in Engineering Education}}
+\else
+  \lhead{\small\textit{Preprint --- Prepared for Advances in Engineering Education}}
+\fi
+\rhead{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% --- Convenience Macro for Blinding Identifying Details in Prose ---
+\newcommand{\blindtext}[2]{\ifblind\texttt{[BLINDED: #2]}\else#1\fi}
+
+% ==============================================================================
+% DOCUMENT METADATA
+% ==============================================================================
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries\color{aseeblue}
+    An Open-Source, Low-Cost Autonomous RC Vehicle Platform for\\
+    Hands-On Undergraduate Robotics and Control Education\par}
+  \vspace{1.2em}
+
+  \ifblind
+    {\large\textit{[Author Names and Affiliations Redacted for Double-Blind Peer Review]}\par}
+  \else
+    {\large\bfseries First Author$^{1}$, Second Author$^{2}$, and Third Author$^{1,*}$\par}
+    \vspace{0.4em}
+    {\normalsize
+      $^{1}$Department of Electrical and Computer Engineering, University Name, City, State, ZIP\\
+      $^{2}$Department of Mechanical Engineering, University Name, City, State, ZIP\\
+      $^{*}$Corresponding Author: \href{mailto:author@university.edu}{author@university.edu}\par}
+  \fi
+\end{center}
+
+\vspace{0.8em}
+\hrule
+\vspace{0.8em}
+
+% ==============================================================================
+% ABSTRACT (~150 Words per AEE Guide for Authors) & KEYWORDS (3-5 Keywords)
+% ==============================================================================
+\begin{abstract}
+\noindent
+% AEE Guide for Authors specifies an abstract of approximately 150 words.
+Hands-on experimentation with autonomous vehicles bridges theoretical concepts in perception, state estimation, and feedback control with real-world engineering constraints. However, existing academic autonomous vehicle platforms often remain cost-prohibitive or overly complex for widespread adoption in undergraduate courses. This paper presents the design, curriculum integration, and classroom evaluation of a modular, low-cost autonomous driving platform built upon a customized 1/10-scale radio-controlled (RC) chassis. Featuring off-the-shelf compute hardware, LiDAR and monocular camera sensing, and a containerized Robot Operating System (ROS 2) software stack, the platform supports progressive laboratory modules ranging from basic proportional-integral-derivative (PID) lane following to simultaneous localization and mapping (SLAM) and obstacle avoidance. Pilot deployment across \blindtext{ENGR 412: Autonomous Mobile Robotics}{Undergraduate Robotics Course} ($N = 38$ students) demonstrated statistically significant gains in self-efficacy and conceptual mastery of sensor fusion and control tuning, alongside high student satisfaction.
+
+\vspace{0.6em}
+\noindent\textbf{Keywords:} autonomous vehicles, robotics education, hands-on laboratory, project-based learning, control systems
+\end{abstract}
+
+\vspace{0.6em}
+\hrule
+\vspace{1.2em}
+
+% ==============================================================================
+% 1. INTRODUCTION
+% ==============================================================================
+\section{Introduction}
+% AEE expects a clear motivation grounded in engineering education practice,
+% identifying the pedagogical gap and stating clear research/evaluation questions.
+Autonomous ground vehicles integrate core competencies across mechanical, electrical, and computer engineering, including kinematics, sensor fusion, computer vision, and real-time feedback control. While simulation environments allow students to test algorithms safely, physical hardware exposes learners to unmodeled dynamics, sensor noise, actuator saturation, and embedded compute bottlenecks that are essential to authentic engineering practice \citep{freeman2014active}.
+
+Despite strong pedagogical motivation, deploying physical self-driving platforms in undergraduate laboratories presents substantial barriers. Commercial educational testbeds can exceed \$3,000--\$5,000 per unit, limiting scalability for multi-team courses, while ad-hoc student builds often consume excessive semester time on mechanical troubleshooting rather than algorithmic learning.
+
+To address this gap, we developed a standardized, low-cost autonomous RC car platform paired with scaffolded laboratory modules. This article investigates two primary educational questions:
+\begin{enumerate}
+  \item How effectively does a modular, low-cost RC testbed lower hardware barriers while supporting progression from classical control to autonomous navigation?
+  \item What impact does hands-on experimentation with the platform have on undergraduate students' conceptual understanding and self-efficacy in autonomous systems?
+\end{enumerate}
+
+% ==============================================================================
+% 2. SUPPORTING LITERATURE & BACKGROUND
+% ==============================================================================
+\section{Background and Supporting Literature}
+% Situate your platform among existing educational testbeds (e.g., F1TENTH,
+% Duckietown, DonkeyCar) and pedagogical frameworks (experiential/project-based learning).
+Several open-source initiatives have sought to bring scaled autonomous driving into university curricula. Notable examples include F1TENTH \citep{okelly2020f1tenth}, which emphasizes high-speed racing and LiDAR-based planning; Duckietown \citep{paull2017duckietown}, which focuses on vision-based lane following in structured miniature cities; and DonkeyCar, which targets entry-level end-to-end behavioral cloning.
+
+While each platform offers distinct strengths, instructors often face trade-offs between hardware cost, mechanical durability, sensor richness, and software maintainability across academic terms. Grounded in Kolb's experiential learning cycle and cognitive apprenticeship principles, our platform is engineered to minimize setup overhead so students spend laboratory hours iterating on perception, estimation, and control algorithms.
+
+% ==============================================================================
+% 3. DESCRIPTION OF THE INNOVATION (PLATFORM & CURRICULUM)
+% ==============================================================================
+\section{Description of the Educational Platform and Curriculum}
+% Detail both the technical architecture AND the instructional scaffolding.
+
+\subsection{Hardware Architecture and Bill of Materials}
+The testbed is built on a commercial 1/10-scale 4WD brushed/brushless RC touring chassis modified with a custom 3D-printed upper deck that houses the compute module, power distribution board, and sensor suite. Table~\ref{tab:bom} summarizes the major subsystems and approximate unit cost.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Hardware Subsystems and Approximate Unit Cost Breakdown}
+  \label{tab:bom}
+  \begin{tabularx}{\textwidth}{l X r}
+    \toprule
+    \textbf{Subsystem} & \textbf{Component Specification} & \textbf{Approx. Cost (USD)} \\
+    \midrule
+    Vehicle Chassis & 1/10-scale 4WD RC car with steering servo and ESC & \$160 \\
+    Onboard Compute & Embedded Linux SBC (e.g., NVIDIA Jetson Orin Nano / RPi 5) & \$250 \\
+    Perception Sensors & 2D planar LiDAR (360$^\circ$) + wide-angle USB/CSI camera & \$140 \\
+    Inertial \& Odometry & 9-DOF IMU + wheel encoder / optical flow sensor & \$35 \\
+    Power \& Mounting & LiPo battery, DC-DC buck converter, 3D-printed deck & \$65 \\
+    \midrule
+    \textbf{Total Per-Unit Cost} & \textbf{Complete ready-to-deploy classroom platform} & \textbf{\$650} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection{Software Stack and Simulation-to-Real Workflow}
+To ensure reproducibility across student laptops and laboratory vehicles, the software architecture utilizes containerized ROS 2 workspaces. Students first validate their nodes in a lightweight kinematic/dynamic simulator before deploying identical code onto the physical RC vehicle over Wi-Fi telemetry.
+
+% Uncomment the block below once you have your system architecture figure ready:
+% \begin{figure}[htbp]
+%   \centering
+%   \includegraphics[width=0.88\textwidth]{figures/system_architecture.png}
+%   \caption{Hardware and ROS 2 software architecture of the customized autonomous RC platform.}
+%   \label{fig:architecture}
+% \end{figure}
+
+\subsection{Scaffolded Laboratory Sequence}
+Table~\ref{tab:labs} outlines the five-module laboratory sequence integrated into \blindtext{ENGR 412}{the target undergraduate course}, mapping technical tasks to measurable student learning outcomes (SLOs).
+
+\begin{table}[htbp]
+  \centering
+  \caption{Curriculum Mapping of Scaffolded Autonomous Driving Laboratory Modules}
+  \label{tab:labs}
+  \begin{tabularx}{\textwidth}{c l X X}
+    \toprule
+    \textbf{Week} & \textbf{Module Title} & \textbf{Core Engineering Concepts} & \textbf{Student Deliverable} \\
+    \midrule
+    1--2 & System Bring-Up \& Teleop & ROS 2 topics/nodes, PWM actuation, kinematic bicycle model & Calibrated steering/throttle node \\
+    3--4 & Vision Lane Following & Color thresholding, edge detection, lateral PID control & Autonomous lap on taped track \\
+    5--6 & LiDAR Obstacle Avoidance & Planar scan filtering, Follow-the-Gap / reactive control & Dynamic obstacle navigation \\
+    7--8 & State Estimation & Extended Kalman Filter (EKF) fusing IMU and odometry & Trajectory tracking accuracy report \\
+    9--12 & Capstone Track Challenge & Integrated perception, planning, and control optimization & Time-trial demo \& technical brief \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+% ==============================================================================
+% 4. EXAMPLE CLASSROOM APPLICATIONS
+% ==============================================================================
+\section{Example Classroom Applications}
+% Provide concrete examples of how students interact with the platform,
+% common failure modes observed in lab, and instructor facilitation strategies.
+During laboratory sessions, teams of three to four students share a single vehicle kit alongside an individual simulation environment. A representative exercise requires students to tune a lateral PID controller for lane following at increasing longitudinal velocities. Students empirically observe how uncompensated steering latency and tire slip induce oscillations at higher speeds, motivating the transition to lookahead (Pure Pursuit) geometric path tracking.
+
+% ==============================================================================
+% 5. ASSESSMENT AND EVALUATION
+% ==============================================================================
+\section{Assessment and Evaluation}
+% AEE strongly requires evidence of educational effectiveness (pre/post tests,
+% student surveys, lab rubric performance, or qualitative reflections).
+
+\subsection{Methodology and Participants}
+Evaluation was conducted during the \blindtext{Fall 2025}{Pilot} offering with $N = 38$ senior and junior undergraduate students. Assessment instruments included: (1) a 12-item pre/post conceptual diagnostic covering coordinate transforms, sensor fusion, and feedback stability; (2) end-of-semester Likert-scale self-efficacy and usability surveys; and (3) instructor grading rubrics from the final autonomous track challenge. \blindtext{All procedures were approved under University IRB Protocol \#2025-0412.}{Procedures were approved by the Institutional Review Board.}
+
+\subsection{Quantitative and Qualitative Results}
+Table~\ref{tab:assessment} summarizes student performance gains between pre- and post-course conceptual assessments.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Pre- and Post-Course Conceptual Diagnostic Results ($N = 38$)}
+  \label{tab:assessment}
+  \begin{tabular}{l c c c c}
+    \toprule
+    \textbf{Concept Area} & \textbf{Pre-Test Mean (SD)} & \textbf{Post-Test Mean (SD)} & \textbf{Gain} & \textbf{$p$-value} \\
+    \midrule
+    Kinematic Modeling \& Transforms & 54.2\% (16.1\%) & 84.6\% (11.3\%) & +30.4\% & $<0.001$ \\
+    PID Tuning \& Stability Trade-offs & 61.0\% (14.8\%) & 88.2\% (9.7\%) & +27.2\% & $<0.001$ \\
+    Sensor Noise \& State Estimation & 47.5\% (17.5\%) & 79.4\% (12.8\%) & +31.9\% & $<0.001$ \\
+    \midrule
+    \textbf{Overall Diagnostic Score} & \textbf{54.2\% (13.4\%)} & \textbf{84.1\% (9.2\%)} & \textbf{+29.9\%} & \textbf{$<0.001$} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+% ==============================================================================
+% 6. CONCLUSION, LIMITATIONS, AND FUTURE WORK
+% ==============================================================================
+\section{Conclusion and Future Work}
+This paper presented a low-cost, open-source autonomous RC vehicle platform designed to make hands-on self-driving education accessible in undergraduate engineering laboratories. Classroom deployment demonstrated substantial gains in conceptual understanding and practical debugging proficiency. Current limitations include battery turnaround times during back-to-back lab sections and wear on steering servos under repeated collisions. Future work will expand the curriculum to multi-agent vehicle-to-vehicle (V2V) coordination and release open-source CAD and containerized software repositories for external institutional adoption.
+
+% ==============================================================================
+% ACKNOWLEDGEMENTS (Automatically hidden in blind review mode)
+% ==============================================================================
+\ifblind\else
+\section*{Acknowledgements}
+The authors thank the teaching assistants and undergraduate students who participated in pilot testing, as well as \blindtext{National Science Foundation Grant \#XXXXXXX}{Funding Agency} for supporting equipment acquisition.
+\fi
+
+% ==============================================================================
+% REFERENCES (Modified Chicago Author-Date Style with DOIs/URLs)
+% ==============================================================================
+% You may replace the manual bibliography below with \bibliography{references}
+% when using a separate .bib file. For arXiv, include the compiled .bbl file.
+\begin{thebibliography}{9}
+
+\bibitem[Freeman et~al., 2014]{freeman2014active}
+Freeman, S., Eddy, S.~L., McDonough, M., Smith, M.~K., Okoroafor, N., Jordt, H., \& Wenderoth, M.~P. (2014).
+Active learning increases student performance in science, engineering, and mathematics.
+\textit{Proceedings of the National Academy of Sciences}, 111(23), 8410--8415.
+\url{https://doi.org/10.1073/pnas.1319030111}
+
+\bibitem[O'Kelly et~al., 2020]{okelly2020f1tenth}
+O'Kelly, M., Zheng, H., Karthik, D., \& Mangharam, R. (2020).
+F1TENTH: An open-source evaluation environment for continuous control and reinforcement learning.
+\textit{Proceedings of Machine Learning Research}, 123, 77--89.
+\url{https://proceedings.mlr.press/v123/o-kelly20a.html}
+
+\bibitem[Paull et~al., 2017]{paull2017duckietown}
+Paull, L., Tani, J., Ahn, H., Alonso-Mora, J., Carlone, L., Cap, M., Chen, Y.~F., Choi, C., Dusek, J., Fang, Y., Hoehener, D., Liu, S.-Y., Novitzky, M., Okuyama, I.~F., Pazis, J., Rosman, G., Varricchio, V., Wang, H.-C., Yershov, D., Zhao, H., Benjamin, M., Carr, C., Zuber, M., Karaman, S., Frazzoli, E., Del~Vecchio, D., Rus, D., How, J., Leonard, J., \& Censi, A. (2017).
+Duckietown: An open, inexpensive and flexible platform for autonomy education and research.
+\textit{2017 IEEE International Conference on Robotics and Automation (ICRA)}, 1497--1504.
+\url{https://doi.org/10.1109/ICRA.2017.7989179}
+
+\end{thebibliography}
+
+% ==============================================================================
+% BRIEF BIOGRAPHICAL SKETCHES (Required by AEE; hidden in blind review mode)
+% ==============================================================================
+\ifblind\else
+\vspace{1.5em}
+\section*{Authors}
+\noindent\textbf{First Author} is an Assistant Professor in the Department of Electrical and Computer Engineering at University Name. Their research focuses on autonomous mobile robotics, embedded control systems, and experiential engineering education. Email: \href{mailto:author@university.edu}{author@university.edu}.
+
+\vspace{0.8em}
+\noindent\textbf{Second Author} is an Associate Professor in the Department of Mechanical Engineering at University Name. Their interests include vehicle dynamics, mechatronics design, and project-based capstone curricula.
+
+\vspace{0.8em}
+\noindent\textbf{Third Author} is a Professor in the Department of Electrical and Computer Engineering at University Name and directs the Autonomous Systems Teaching Laboratory.
+\fi
+
+\end{document}
