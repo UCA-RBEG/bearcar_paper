@@ -98,7 +98,7 @@
   \ifblind
     {\large\textit{[Author Names and Affiliations Redacted for Double-Blind Peer Review]}\par}
   \else
-    {\large\bfseries Lin Zhang$^{1}$, Second Author$^{2}$, and Third Author$^{1,*}$\par}
+    {\large\bfseries Lin Zhang$^{1}$, Matthew Garrett$^{1}$, and Third Author$^{2,*}$\par}
     \vspace{0.4em}
     {\normalsize
       $^{1}$Department of Physics, Astronomy, and Engineering, University of Central Arkansas, Conway, Arkansas, 72035\\
@@ -143,9 +143,10 @@ Autonomous ground vehicles integrate core competencies across mechanical, electr
 While the simulation environments, which allow students to test algorithms safely, physical hardware exposes learners to unmodeled dynamics, sensor noise, actuator saturation, and embedded compute bottlenecks that are essential to authentic engineering practice \citep{freeman2014active}.
 
 Despite strong pedagogical motivation, deploying physical self-driving platforms in undergraduate laboratories presents substantial barriers.
-Commercial educational testbeds can exceed \$3,000--\$5,000 per unit, limiting scalability for multi-team courses, while ad-hoc student builds often consume excessive semester time on mechanical troubleshooting rather than algorithmic learning.
+Commercial educational testbeds can exceed \$3,000--\$5,000 per unit \citep{?}, limiting scalability for multi-team courses, while ad-hoc student builds often consume excessive semester time on mechanical troubleshooting rather than algorithmic learning.
 
-To address this gap, we developed a standardized, low-cost autonomous RC car platform paired with scaffolded laboratory modules. This article investigates two primary educational questions:
+To address this gap, we developed a standardized, low-cost autonomous RC car platform paired with scaffolded laboratory modules.
+This article investigates two primary educational questions:
 \begin{enumerate}
   \item How effectively does a modular, low-cost RC testbed lower hardware barriers while supporting progression from classical control to autonomous navigation?
   \item What impact does hands-on experimentation with the platform have on undergraduate students' conceptual understanding and self-efficacy in autonomous systems?
@@ -167,8 +168,8 @@ While each platform offers distinct strengths, instructors often face trade-offs
 \section{Description of the Educational Platform and Curriculum}
 % Detail both the technical architecture AND the instructional scaffolding.
 
-\subsection{Hardware Architecture and Bill of Materials}
-The testbed is built on a commercial 1/10-scale 4WD brushed/brushless RC touring chassis modified with a custom 3D-printed upper deck that houses the compute module, power distribution board, and sensor suite. Table~\ref{tab:bom} summarizes the major subsystems and approximate unit cost.
+\subsection{Hardware Architecture}
+The testbed is built on a commercial 1/16-scale 4WD brushed/brushless RC touring chassis modified with a custom 3D-printed upper deck that houses the compute module, power distribution board, and sensor suite. Table~\ref{tab:bom} summarizes the major subsystems and approximate unit cost.
 
 \begin{table}[htbp]
   \centering
@@ -178,11 +179,11 @@ The testbed is built on a commercial 1/10-scale 4WD brushed/brushless RC touring
     \toprule
     \textbf{Subsystem} & \textbf{Component Specification} & \textbf{Approx. Cost (USD)} \\
     \midrule
-    Vehicle Chassis & 1/10-scale 4WD RC car with steering servo and ESC & \$160 \\
-    Onboard Compute & Embedded Linux SBC (e.g., NVIDIA Jetson Orin Nano / RPi 5) & \$250 \\
-    Perception Sensors & 2D planar LiDAR (360$^\circ$) + wide-angle USB/CSI camera & \$140 \\
-    Inertial \& Odometry & 9-DOF IMU + wheel encoder / optical flow sensor & \$35 \\
-    Power \& Mounting & LiPo battery, DC-DC buck converter, 3D-printed deck & \$65 \\
+    Vehicle Chassis & 1/16-scale 4WD RC car with steering servo and ESC & \$100 \\
+    Onboard Compute & Raspberry Pi SBC & \$78 \\
+    Perception Sensor & Raspberry Pi camera module 3 & \$29 \\
+    Power Management & LiPo battery, DC-DC buck converter, 3D-printed deck & \$10 \\
+    Miscs. & LiPo battery, 3D-printed frame, fasteners & \$? \\
     \midrule
     \textbf{Total Per-Unit Cost} & \textbf{Complete ready-to-deploy classroom platform} & \textbf{\$650} \\
     \bottomrule
@@ -190,7 +191,8 @@ The testbed is built on a commercial 1/10-scale 4WD brushed/brushless RC touring
 \end{table}
 
 \subsection{Software Stack and Simulation-to-Real Workflow}
-To ensure reproducibility across student laptops and laboratory vehicles, the software architecture utilizes containerized ROS 2 workspaces. Students first validate their nodes in a lightweight kinematic/dynamic simulator before deploying identical code onto the physical RC vehicle over Wi-Fi telemetry.
+To ensure reproducibility across student laptops and laboratory vehicles, the software architecture is built upon on the Python ecosystem. 
+Students first validate their nodes in a lightweight kinematic/dynamic simulator before deploying identical code onto the physical RC vehicle over Wi-Fi telemetry.
 
 % Uncomment the block below once you have your system architecture figure ready:
 % \begin{figure}[htbp]
@@ -219,14 +221,6 @@ Table~\ref{tab:labs} outlines the five-module laboratory sequence integrated int
     \bottomrule
   \end{tabularx}
 \end{table}
-
-% ==============================================================================
-% 4. EXAMPLE CLASSROOM APPLICATIONS
-% ==============================================================================
-\section{Example Classroom Applications}
-% Provide concrete examples of how students interact with the platform,
-% common failure modes observed in lab, and instructor facilitation strategies.
-During laboratory sessions, teams of three to four students share a single vehicle kit alongside an individual simulation environment. A representative exercise requires students to tune a lateral PID controller for lane following at increasing longitudinal velocities. Students empirically observe how uncompensated steering latency and tire slip induce oscillations at higher speeds, motivating the transition to lookahead (Pure Pursuit) geometric path tracking.
 
 % ==============================================================================
 % 5. ASSESSMENT AND EVALUATION
