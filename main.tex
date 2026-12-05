@@ -190,7 +190,7 @@ The testbed is built on a commercial 1/16-scale 4WD brushed/brushless RC touring
   \end{tabularx}
 \end{table}
 
-\subsection{Software Stack and Simulation-to-Real Workflow}
+\subsection{Software Stack}
 To ensure reproducibility across student laptops and laboratory vehicles, the software architecture is built upon on the Python ecosystem. 
 Students first validate their nodes in a lightweight kinematic/dynamic simulator before deploying identical code onto the physical RC vehicle over Wi-Fi telemetry.
 
@@ -202,54 +202,62 @@ Students first validate their nodes in a lightweight kinematic/dynamic simulator
 %   \label{fig:architecture}
 % \end{figure}
 
-\subsection{Scaffolded Laboratory Sequence}
-Table~\ref{tab:labs} outlines the five-module laboratory sequence integrated into \blindtext{ENGR 412}{the target undergraduate course}, mapping technical tasks to measurable student learning outcomes (SLOs).
 
+% ==============================================================================
+% 4. ASSESSMENT AND EVALUATION
+% ==============================================================================
+\section{Assessment and Evaluation}
+% AEE strongly requires evidence of educational effectiveness (pre/post tests,
+% student surveys, lab rubric performance, or qualitative reflections).
+% ==============================================================================
+% TABLE 1: Autopilot Performance at 35% Throttle Limit
+% ==============================================================================
 \begin{table}[htbp]
   \centering
-  \caption{Curriculum Mapping of Scaffolded Autonomous Driving Laboratory Modules}
-  \label{tab:labs}
-  \begin{tabularx}{\textwidth}{c l X X}
+  \caption{Autopilot Performance Under 35\% Throttle Limit Across 10 Evaluation Laps}
+  \label{tab:perf_35_throttle}
+  \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X c c c}
     \toprule
-    \textbf{Week} & \textbf{Module Title} & \textbf{Core Engineering Concepts} & \textbf{Student Deliverable} \\
+    \textbf{Model Architecture} & \textbf{Interventions / Lap} & \textbf{Frame Rate} & \textbf{Params / MACs} \\
+                                & \textbf{(Mean $\pm$ SD)}       & \textbf{(FPS)}      & \textbf{(M / G)} \\
     \midrule
-    1--2 & System Bring-Up \& Teleop & ROS 2 topics/nodes, PWM actuation, kinematic bicycle model & Calibrated steering/throttle node \\
-    3--4 & Vision Lane Following & Color thresholding, edge detection, lateral PID control & Autonomous lap on taped track \\
-    5--6 & LiDAR Obstacle Avoidance & Planar scan filtering, Follow-the-Gap / reactive control & Dynamic obstacle navigation \\
-    7--8 & State Estimation & Extended Kalman Filter (EKF) fusing IMU and odometry & Trajectory tracking accuracy report \\
-    9--12 & Capstone Track Challenge & Integrated perception, planning, and control optimization & Time-trial demo \& technical brief \\
+    \multicolumn{4}{l}{\textit{Custom Lightweight Architectures}} \\
+    \quad BearNet & $0$ & $17.5 \pm ?$ & ?M / ?G \\
+    \quad DonkeyNet & $?$ & $? \pm ?$ & ?M / ?G \\
+    \midrule
+    \multicolumn{4}{l}{\textit{Torchvision Built-in Architectures}} \\
+    \quad MobileNetV3-Small           & $0.06 \pm 0.24$ & 41.5 & 1.52M / 0.06G \\
+    \quad ShuffleNetV2 ($\times 0.5$) & $0.08 \pm 0.27$ & 44.2 & 0.35M / 0.04G \\
+    \quad SqueezeNet 1.1              & $0.10 \pm 0.30$ & 38.7 & 0.74M / 0.35G \\
+    \quad ResNet-18                   & $0.04 \pm 0.20$ & 24.6 & 11.18M / 1.82G \\
     \bottomrule
   \end{tabularx}
 \end{table}
 
 % ==============================================================================
-% 5. ASSESSMENT AND EVALUATION
+% TABLE 2: Autopilot Performance at 70% Throttle Limit
 % ==============================================================================
-\section{Assessment and Evaluation}
-% AEE strongly requires evidence of educational effectiveness (pre/post tests,
-% student surveys, lab rubric performance, or qualitative reflections).
-
-\subsection{Methodology and Participants}
-Evaluation was conducted during the \blindtext{Fall 2025}{Pilot} offering with $N = 38$ senior and junior undergraduate students. Assessment instruments included: (1) a 12-item pre/post conceptual diagnostic covering coordinate transforms, sensor fusion, and feedback stability; (2) end-of-semester Likert-scale self-efficacy and usability surveys; and (3) instructor grading rubrics from the final autonomous track challenge. \blindtext{All procedures were approved under University IRB Protocol \#2025-0412.}{Procedures were approved by the Institutional Review Board.}
-
-\subsection{Quantitative and Qualitative Results}
-Table~\ref{tab:assessment} summarizes student performance gains between pre- and post-course conceptual assessments.
-
 \begin{table}[htbp]
   \centering
-  \caption{Pre- and Post-Course Conceptual Diagnostic Results ($N = 38$)}
-  \label{tab:assessment}
-  \begin{tabular}{l c c c c}
+  \caption{Autopilot Performance Under 70\% Throttle Limit Across 10 Evaluation Laps}
+  \label{tab:perf_70_throttle}
+  \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X c c c}
     \toprule
-    \textbf{Concept Area} & \textbf{Pre-Test Mean (SD)} & \textbf{Post-Test Mean (SD)} & \textbf{Gain} & \textbf{$p$-value} \\
+    \textbf{Model Architecture} & \textbf{Interventions / Lap} & \textbf{Frame Rate} & \textbf{Params / MACs} \\
+                                & \textbf{(Mean $\pm$ SD)}       & \textbf{(FPS)}      & \textbf{(M / G)} \\
     \midrule
-    Kinematic Modeling \& Transforms & 54.2\% (16.1\%) & 84.6\% (11.3\%) & +30.4\% & $<0.001$ \\
-    PID Tuning \& Stability Trade-offs & 61.0\% (14.8\%) & 88.2\% (9.7\%) & +27.2\% & $<0.001$ \\
-    Sensor Noise \& State Estimation & 47.5\% (17.5\%) & 79.4\% (12.8\%) & +31.9\% & $<0.001$ \\
+    \multicolumn{4}{l}{\textit{Custom Lightweight Architectures}} \\
+    \quad PilotNet-Tiny (Custom CNN) & $0.18 \pm 0.39$ & 61.8 & 0.25M / 0.03G \\
+    \quad Custom-ResNet-Lite          & $0.12 \pm 0.33$ & 47.5 & 0.85M / 0.12G \\
+    \quad [Custom Model 3]            & $X.XX \pm X.XX$ & XX.X & X.XXM / X.XXG \\
     \midrule
-    \textbf{Overall Diagnostic Score} & \textbf{54.2\% (13.4\%)} & \textbf{84.1\% (9.2\%)} & \textbf{+29.9\%} & \textbf{$<0.001$} \\
+    \multicolumn{4}{l}{\textit{Torchvision Built-in Architectures}} \\
+    \quad MobileNetV3-Small           & $0.24 \pm 0.43$ & 40.9 & 1.52M / 0.06G \\
+    \quad ShuffleNetV2 ($\times 0.5$) & $0.30 \pm 0.46$ & 43.8 & 0.35M / 0.04G \\
+    \quad SqueezeNet 1.1              & $0.36 \pm 0.48$ & 38.1 & 0.74M / 0.35G \\
+    \quad ResNet-18                   & $0.42 \pm 0.50$ & 24.1 & 11.18M / 1.82G \\
     \bottomrule
-  \end{tabular}
+  \end{tabularx}
 \end{table}
 
 % ==============================================================================
